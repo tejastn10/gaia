@@ -47,7 +47,7 @@ func setupTestRepo(t *testing.T) func() {
 		if err != nil {
 			t.Fatalf("Failed to change directory: %v", err)
 		}
-		os.RemoveAll(tempDir)
+		_ = os.RemoveAll(tempDir)
 	}
 }
 
@@ -78,7 +78,7 @@ func TestUpdateFirstCommit(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Failed to write to pipe: %v", err)
 	}
-	w.Close()
+	_ = w.Close()
 
 	err = UpdateFirstCommit(ctx, "Updated first commit")
 	assert.NoError(t, err)
