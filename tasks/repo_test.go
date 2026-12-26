@@ -26,7 +26,7 @@ func setupGitRepo(t *testing.T) (string, func()) {
 
 	// Return cleanup function to remove the temp dir
 	return tempDir, func() {
-		os.RemoveAll(tempDir)
+		_ = os.RemoveAll(tempDir)
 	}
 }
 
